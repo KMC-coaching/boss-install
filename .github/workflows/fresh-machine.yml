@@ -194,6 +194,15 @@ jobs:
           need "winget install --id Git.Git -e --silent"
           need "use Git's bash.exe for every bash step below"
           need "tell me to click Yes"
+          # Module 1's first step, folded in: the allow list goes into her user settings first,
+          # in one command, so the rest of the install and setup runs without a box each step.
+          need "So I am not asked to allow every step, add these to permissions.allow in my user Claude settings"
+          need "Do all of this in one python3 command, so I see one box"
+          need "copy it to settings.json.bak beside it unless that copy already exists"
+          need "Bash(bash .claude/scripts/*)"
+          # Seen in testing: with no desktop app to open the session, Claude opened Terminal.
+          need "Never open Terminal or another app to do it"
+          if grep -nE 'Bash\(\*\)|"Bash"[,)]|Bash\((ba|z)?sh:' "$PROMPT"; then echo "::error::the allow list lets anything run"; FAIL=1; fi
           exit $FAIL
 
       - name: Nothing in the paste sends her to GitHub, Terminal or her password
@@ -210,5 +219,6 @@ jobs:
           # Longer pastes were stopped more often in testing (README). A new step has to earn it,
           # and what Claude tells the student along the way belongs in kmc's own output instead.
           # 400 since the Windows Git step (Opus went straight through 10 of 10 with it).
+          # 520 since Module 1's allow list moved into the paste (Opus 10 of 10, 2026-11-30).
           W=$(wc -w < "$PROMPT"); echo "$W words"
-          [ "$W" -le 400 ] || { echo "::error::the paste grew to $W words"; exit 1; }
+          [ "$W" -le 520 ] || { echo "::error::the paste grew to $W words"; exit 1; }
