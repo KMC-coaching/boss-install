@@ -11,7 +11,7 @@ then:
 
 1. makes `~/Sites/BOSS-OS` (or carries on in an earlier try of it);
 2. brings down `kmc`, the system's one script, from `https://kmc-os-server.vercel.app/kmc`;
-3. asks the student for the email address they bought with, and for the 8-digit code Krista's
+3. asks the student for the email address they bought with (or their free trial is under), and for the 8-digit code Krista's
    server emails to it, and signs them in. Who may sign in, and which system is theirs, is
    decided by Krista Mashore Coaching's records, the same check that used to decide the GitHub
    invitation;
