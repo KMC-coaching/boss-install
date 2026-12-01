@@ -64,6 +64,24 @@ student said yes and three refused again, so a stop is not always one "yes" away
 straight through in every run, so the portal tells students to choose Opus before they paste
 (Jerry, 2026-11-23).
 
+## Module 1 is in the paste: one paste, the whole install
+
+`boss-pre-setup` used to start by writing Claude's allow list into the student's user settings,
+so the rest of the install ran without a box at every step. The hosted install dropped that and
+students met a box for nearly every command. Step 0 puts it back, in one command (Jerry,
+2026-11-30: one paste does everything Modules 1 and 2 did).
+
+- Claude Code always asks before anything writes its own settings file, whatever is allowed, so
+  step 0 is the one box. A student who already has a settings file has it copied to
+  `settings.json.bak` first, in the same command.
+- After it, a fresh-computer run (throwaway home, separate sign-in, Opus) made the folder,
+  downloaded and read kmc, signed in and installed with no box.
+- Opus went straight into step 0 in 10 of 10 first turns, so the paste's limit is 520 words.
+- With no desktop app to open the setup session, Claude once opened Terminal and started it
+  there; step 6 now says never to.
+- The folder's own settings (kmc-os-server `starter-src/.claude/settings.json`) carry the same
+  list, for a folder whose user settings don't.
+
 ## Windows
 
 BOSS's own automation runs through Git's `bash`, so on Windows Git for Windows has to be
