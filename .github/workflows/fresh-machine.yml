@@ -152,6 +152,9 @@ jobs:
           ./make-prompts.sh
           git diff --exit-code install-prompt-authority.txt \
             || { echo "::error::install-prompt-authority.txt was edited by hand, or not regenerated: edit install-prompt.txt and run make-prompts.sh"; exit 1; }
+          git diff --exit-code install-prompt-event.txt \
+            || { echo "::error::install-prompt-event.txt was edited by hand, or not regenerated: edit install-prompt.txt and run make-prompts.sh"; exit 1; }
+          W=$(wc -w < install-prompt-event.txt); [ "$W" -le 520 ] || { echo "::error::the event paste grew to $W words"; exit 1; }
 
   rules:
     name: rules · ${{ matrix.paste.folder }}

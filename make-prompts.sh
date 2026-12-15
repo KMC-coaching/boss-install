@@ -19,3 +19,24 @@ grep -q '^Install my Authority Operating System\.' install-prompt-authority.txt
 grep -q 'https://kmc-os-server\.vercel\.app/kmc/coach into it' install-prompt-authority.txt
 grep -q 'BOSS-Authority-OS' install-prompt-authority.txt
 ! grep -q 'Agent Authority' install-prompt-authority.txt
+
+# The live event's paste (Jerry, 2026-12-15): BOSS for the day at Krista's two-day events. The same
+# paste with five things changed, and nothing else:
+#   - the product: BOSS for today, from the event code, not a purchase,
+#   - which kmc it downloads (/kmc/event, the event kit on Krista's server),
+#   - the folder (BOSS-Event, so it never lands in a BOSS-OS folder on the same computer),
+#   - the email it asks for: the one typed on the event page with the day's code,
+#   - the first message of the new session: set up my BOSS (the event kit has no "set up my OS").
+sed -e "s/^Install my Agent Authority Operating System\. It is Krista Mashore Coaching's BOSS system, which I bought\./Install BOSS for Krista Mashore's live event. It is Krista Mashore Coaching's BOSS system, which I have for today./" \
+    -e 's#https://kmc-os-server\.vercel\.app/kmc into it#https://kmc-os-server.vercel.app/kmc/event into it#' \
+    -e 's/BOSS-OS/BOSS-Event/g' \
+    -e 's/ask me for the email address I bought with, or the one my free trial is under,/ask me for the email address I typed on the event page with today'"'"'s code,/' \
+    -e 's/starting with the message set up my OS,/starting with the message set up my BOSS,/' \
+    -e 's/where I type set up my OS\./where I type set up my BOSS./' \
+    install-prompt.txt > install-prompt-event.txt
+grep -q "^Install BOSS for Krista Mashore's live event\." install-prompt-event.txt
+grep -q 'https://kmc-os-server\.vercel\.app/kmc/event into it' install-prompt-event.txt
+grep -q 'BOSS-Event' install-prompt-event.txt
+grep -q "typed on the event page with today's code" install-prompt-event.txt
+! grep -q 'set up my OS' install-prompt-event.txt
+! grep -q 'bought\|free trial\|Agent Authority' install-prompt-event.txt
