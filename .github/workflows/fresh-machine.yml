@@ -13,11 +13,12 @@ on:
   schedule:
     - cron: "17 12 * * *"
 
-# Two pastes, one per operating system: install-prompt.txt (the Agent Authority OS) and
-# install-prompt-authority.txt (the Non-Agent one), which make-prompts.sh writes from it. Every
-# check runs on both, each with its own kmc address and folder.
+# One paste per system: install-prompt.txt (the Agent Authority OS), and
+# install-prompt-authority.txt (the Non-Agent one) and install-prompt-dental.txt (Dental BOSS), which
+# make-prompts.sh writes from it. Every
+# check runs on each, with its own kmc address and folder.
 env:
-  PASTES: install-prompt.txt install-prompt-authority.txt
+  PASTES: install-prompt.txt install-prompt-authority.txt install-prompt-dental.txt
 
 jobs:
   install-path:
@@ -34,6 +35,7 @@ jobs:
         paste:
           - { prompt: install-prompt.txt, url: "https://kmc-os-server.vercel.app/kmc", folder: BOSS-OS, kit: agent }
           - { prompt: install-prompt-authority.txt, url: "https://kmc-os-server.vercel.app/kmc/coach", folder: BOSS-Authority-OS, kit: coach }
+          - { prompt: install-prompt-dental.txt, url: "https://kmc-os-server.vercel.app/kmc/dental", folder: BOSS-Dental-OS, kit: dental }
         # Spread across ages and architectures, not just "latest": macos-15 is Apple
         # silicon (macos-14 was dropped on 2026-11-23: GitHub no longer runs it, and a red
         # job that means nothing is worse than none), windows-2022 is what a computer
@@ -155,6 +157,8 @@ jobs:
           git diff --exit-code install-prompt-event.txt \
             || { echo "::error::install-prompt-event.txt was edited by hand, or not regenerated: edit install-prompt.txt and run make-prompts.sh"; exit 1; }
           W=$(wc -w < install-prompt-event.txt); [ "$W" -le 520 ] || { echo "::error::the event paste grew to $W words"; exit 1; }
+          git diff --exit-code install-prompt-dental.txt \
+            || { echo "::error::install-prompt-dental.txt was edited by hand, or not regenerated: edit install-prompt.txt and run make-prompts.sh"; exit 1; }
 
   rules:
     name: rules · ${{ matrix.paste.folder }}
@@ -170,6 +174,7 @@ jobs:
         paste:
           - { prompt: install-prompt.txt, url: "https://kmc-os-server.vercel.app/kmc", folder: BOSS-OS, kit: agent }
           - { prompt: install-prompt-authority.txt, url: "https://kmc-os-server.vercel.app/kmc/coach", folder: BOSS-Authority-OS, kit: coach }
+          - { prompt: install-prompt-dental.txt, url: "https://kmc-os-server.vercel.app/kmc/dental", folder: BOSS-Dental-OS, kit: dental }
     steps:
       - uses: actions/checkout@v4
 

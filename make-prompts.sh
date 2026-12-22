@@ -40,3 +40,22 @@ grep -q 'BOSS-Event' install-prompt-event.txt
 grep -q "typed on the event page with today's code" install-prompt-event.txt
 ! grep -q 'set up my OS' install-prompt-event.txt
 ! grep -q 'bought\|free trial\|Agent Authority' install-prompt-event.txt
+
+# Dental BOSS (Jerry, 2026-12-22): the dentist-office BOSS, built with Home Team Prescott and granted
+# by GoHighLevel's Affiliate Contracts field. The same paste with five things changed, and nothing else:
+#   - the product's name, Dental BOSS,
+#   - which kmc it downloads (/kmc/dental, the dental kit on Krista's server),
+#   - the folder (BOSS-Dental-OS, so it never lands in another BOSS folder on the same computer),
+#   - the email it asks for: there is no Dental BOSS free trial,
+#   - whose server it runs from is named, since the product's name no longer says.
+sed -e "s/^Install my Agent Authority Operating System\. It is Krista Mashore Coaching's BOSS system, which I bought\./Install my Dental BOSS. It is the BOSS system for dental offices, which I bought./" \
+    -e 's#https://kmc-os-server\.vercel\.app/kmc into it#https://kmc-os-server.vercel.app/kmc/dental into it#' \
+    -e 's/BOSS-OS/BOSS-Dental-OS/g' \
+    -e 's/ask me for the email address I bought with, or the one my free trial is under,/ask me for the email address I bought with,/' \
+    -e "s/ It runs from her server: / It runs from Krista Mashore's server: /" \
+    install-prompt.txt > install-prompt-dental.txt
+grep -q '^Install my Dental BOSS\.' install-prompt-dental.txt
+grep -q 'https://kmc-os-server\.vercel\.app/kmc/dental into it' install-prompt-dental.txt
+grep -q 'BOSS-Dental-OS' install-prompt-dental.txt
+grep -q "It runs from Krista Mashore's server: " install-prompt-dental.txt
+! grep -q 'free trial\|Agent Authority' install-prompt-dental.txt
