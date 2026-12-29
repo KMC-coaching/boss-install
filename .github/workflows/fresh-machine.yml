@@ -98,7 +98,13 @@ jobs:
           echo "$OUT"
           [ "$CODE" = 0 ] || { echo "::error::asking for a code answered exit $CODE"; exit 1; }
           echo "$OUT" | grep -q "check their spam folder" || { echo "::error::no spam advice after asking for a code"; exit 1; }
-          echo "$OUT" | grep -q "bosssupport@kristamashore.com" || { echo "::error::no support address after asking for a code"; exit 1; }
+          # Dental BOSS gets no support address: who supports dental practices is not decided
+          # yet, so kmc's support_line names none for the dental kit. Change both together.
+          if [ "$KIT" = dental ]; then
+            if echo "$OUT" | grep -q "bosssupport@kristamashore.com"; then echo "::error::Dental BOSS was given KMC's support address"; exit 1; fi
+          else
+            echo "$OUT" | grep -q "bosssupport@kristamashore.com" || { echo "::error::no support address after asking for a code"; exit 1; }
+          fi
           # A folder that already holds someone's things: nothing is installed, and the AI asks.
           BUSY="$RUNNER_TEMP/busy/Sites/$FOLDER_NAME"
           mkdir -p "$BUSY/.claude/scripts" && cp "$KMC" "$BUSY/.claude/scripts/kmc" && echo notes > "$BUSY/My Notes.txt"
